@@ -1,0 +1,58 @@
+# Publica Budget Coquette en GitHub Pages cada vez que subes cambios.
+# No hace falta tocar nada de este archivo.
+name: Publicar la app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  crear-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar Flet y Pillow
+        run: pip install "flet>=1.1,<2" pillow
+
+      - name: Crear los iconos (si hay mi_icono.png)
+        run: |
+          if [ -f mi_icono.png ]; then python crear_iconos.py mi_icono.png; fi
+
+      - name: Crear la web
+        run: |
+          REPO="${{ github.event.repository.name }}"
+          if [[ "$REPO" == *.github.io ]]; then export BASE_URL="/"; else export BASE_URL="/$REPO/"; fi
+          python publicar.py
+
+      - name: Preparar la web para GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: src/dist
+
+  publicar:
+    needs: crear-web
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
