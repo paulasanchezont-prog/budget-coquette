@@ -1,0 +1,14 @@
+{
+  "name": "Budget Coquette",
+  "short_name": "Budget Coquette",
+  "description": "Presupuesto mensual en colores pastel.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#FFF0F2",
+  "theme_color": "#FFC6CA",
+  "lang": "es",
+  "icons": [
+    { "src": "mi_icono.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
