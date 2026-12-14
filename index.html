@@ -243,14 +243,10 @@ textarea.vin{min-height:90px;resize:vertical;font-size:13px}
 
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;font-size:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-#splash{position:fixed;inset:0;z-index:10;background:var(--bg);transition:opacity .4s}
-#splash img{width:100%;height:100%;object-fit:cover;display:block}
-#splash.out{opacity:0;pointer-events:none}
 @media(max-width:400px){.nav button{font-size:14px}.cat .money{width:100px}.subs,.dsum{margin-left:0}}
 </style>
 </head>
 <body>
-<div id="splash"><img src="pantalla_carga.png" alt="" onerror="this.parentNode.remove()"></div>
 
 <header class="top">
   <div class="brand"><span class="dot"></span>Budget Coquette</div>
@@ -678,7 +674,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarHoja();veil.c
 
 /* ======================= INICIO ======================= */
 aplicarAspecto();render();
-const sp=$('splash');if(sp){const img=sp.querySelector('img');const quitar=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)};if(img.complete&&img.naturalWidth)setTimeout(quitar,900);else{img.onload=()=>setTimeout(quitar,900);setTimeout(quitar,2500)}}
 }
 </script>
 </body>
